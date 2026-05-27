@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ï Project — Portal</title>
+<meta name="description" content="ï Project｜村主悠真の思想・理論・世界平和プロジェクト ポータル">
+<meta property="og:title" content="ï Project">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Spectral:wght@200&family=Noto+Serif+JP:wght@200;300;400;500&family=DM+Mono:wght@300;400&display=swap">
+<style>
+html, body { margin: 0; padding: 0; }
+
+#iiipj-portal {
+  --bg: #f3f2ee;
+  --fg: #1a1a1a;
+  --mid: #999;
+  --light: #c0bfba;
+  --divider: #e0dfdb;
+  --card: #eceae6;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Cormorant Garamond', 'Noto Serif JP', serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+#iiipj-portal *, #iiipj-portal *::before, #iiipj-portal *::after { margin: 0; padding: 0; box-sizing: border-box; }
+#iiipj-portal a { color: inherit; text-decoration: none; }
+#iiipj-portal img { max-width: 100%; height: auto; }
+
+/* Hero */
+#iiipj-portal .hero { padding: 120px 24px 80px; text-align: center; opacity: 0; animation: iiipjFadeIn 1s ease forwards; }
+#iiipj-portal .hero-logo-h1 { margin: 0; }
+#iiipj-portal .hero-logo { max-height: 300px; width: auto; margin: 0 auto; display: block; mix-blend-mode: multiply; }
+#iiipj-portal .hero .sub { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 14px; letter-spacing: 5px; color: var(--mid); margin-top: 36px; }
+#iiipj-portal .hero .tagline { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(20px,3.2vw,30px); letter-spacing: 8px; text-transform: uppercase; color: var(--fg); margin-top: 44px; line-height: 1.8; }
+#iiipj-portal .hline { width: 32px; height: 1px; background: var(--light); margin: 70px auto 0; }
+
+/* Section headers */
+#iiipj-portal .section-header { max-width: 460px; margin: 0 auto; padding: 100px 28px 0; text-align: center; opacity: 0; animation: iiipjFadeIn 1s ease forwards; }
+#iiipj-portal .section-header .sec-mono { font-family: 'DM Mono', monospace; font-size: 16px; letter-spacing: 6px; text-transform: uppercase; color: var(--light); margin-bottom: 6px; }
+#iiipj-portal .sec-title { font-weight: 300; font-size: 44px; letter-spacing: 6px; margin-bottom: 4px; }
+#iiipj-portal .sec-sub { font-family: 'Noto Serif JP', serif; font-weight: 200; font-size: 11px; letter-spacing: 2px; color: var(--mid); margin-bottom: 0; }
+
+/* Grid + cards */
+#iiipj-portal .grid { max-width: 460px; margin: 0 auto; padding: 36px 28px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+#iiipj-portal .card { background: var(--card); border-radius: 10px; overflow: hidden; cursor: pointer; opacity: 1; transition: box-shadow .4s; display: block; }
+#iiipj-portal .card:hover { box-shadow: 0 8px 30px rgba(0,0,0,.06); }
+#iiipj-portal.js-reveal .card { opacity: 0; transform: translateY(20px); }
+#iiipj-portal.js-reveal .card.visible { animation: iiipjCardIn .7s ease forwards; }
+#iiipj-portal .card-img { width: 100%; height: 0; padding-bottom: 100%; position: relative; overflow: hidden; background: var(--card); }
+#iiipj-portal .card-img img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(40%) contrast(.95); transition: filter .5s, transform .5s; }
+#iiipj-portal .card:hover .card-img img { filter: grayscale(0%) contrast(1); transform: scale(1.04); }
+#iiipj-portal .card-info { padding: 14px 16px 18px; }
+#iiipj-portal .card-info .ttl { font-weight: 500; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; line-height: 1.3; transition: letter-spacing .4s; }
+#iiipj-portal .card:hover .ttl { letter-spacing: 4px; }
+#iiipj-portal .card-info .jp { font-family: 'Noto Serif JP', serif; font-weight: 300; font-size: 12px; letter-spacing: 2px; color: var(--fg); margin-top: 4px; }
+#iiipj-portal .card-info .tag { font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--light); margin-top: 8px; display: inline-block; padding: 3px 7px; border: 1px solid var(--divider); border-radius: 3px; }
+
+/* Organization */
+#iiipj-portal .org-section { max-width: 460px; margin: 0 auto; padding: 36px 28px 0; }
+#iiipj-portal .org-link-card { display: block; border: 1px solid var(--divider); border-radius: 10px; text-decoration: none; color: inherit; transition: border-color .4s ease, box-shadow .4s ease; position: relative; overflow: hidden; background: var(--card); }
+#iiipj-portal .org-link-card:hover { border-color: var(--mid); box-shadow: 0 8px 30px rgba(0,0,0,.06); }
+#iiipj-portal .org-link-card-inner { display: flex; align-items: center; justify-content: space-between; padding: 32px 24px; }
+#iiipj-portal .org-link-card-left { display: flex; flex-direction: column; gap: 8px; }
+#iiipj-portal .org-link-card-name { font-family: 'Noto Serif JP', serif; font-size: 16px; font-weight: 500; letter-spacing: .12em; color: var(--fg); }
+#iiipj-portal .org-link-card-desc { font-family: 'Noto Serif JP', serif; font-size: 11px; font-weight: 300; letter-spacing: .08em; color: var(--mid); line-height: 1.6; }
+#iiipj-portal .org-link-card-tree { display: flex; flex-direction: column; align-items: center; gap: 0; opacity: .5; transition: opacity .4s ease; }
+#iiipj-portal .org-link-card:hover .org-link-card-tree { opacity: .8; }
+#iiipj-portal .mini-top { width: 40px; height: 12px; background: var(--fg); }
+#iiipj-portal .mini-stem { width: 1px; height: 8px; background: var(--mid); }
+#iiipj-portal .mini-bar { width: 80px; height: 1px; background: var(--mid); }
+#iiipj-portal .mini-branches { display: flex; justify-content: space-between; width: 80px; }
+#iiipj-portal .mini-branch { display: flex; flex-direction: column; align-items: center; }
+#iiipj-portal .mini-branch-stem { width: 1px; height: 6px; background: var(--mid); }
+#iiipj-portal .mini-leaf { width: 16px; height: 22px; border: 1px solid var(--mid); }
+#iiipj-portal .org-link-card-arrow { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--light); transition: color .4s ease, transform .4s ease; margin-left: 20px; }
+#iiipj-portal .org-link-card:hover .org-link-card-arrow { color: var(--fg); transform: translateX(4px); }
+#iiipj-portal .org-link-depts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; margin: 24px auto 0; }
+#iiipj-portal .org-link-dept { font-family: 'Noto Serif JP', serif; font-size: 10px; font-weight: 300; letter-spacing: .1em; color: var(--mid); }
+
+/* SNS */
+#iiipj-portal .sns-section { max-width: 460px; margin: 0 auto; padding: 60px 28px 0; text-align: center; }
+#iiipj-portal .sns-section .sec-mono { font-family: 'DM Mono', monospace; font-size: 16px; letter-spacing: 6px; text-transform: uppercase; color: var(--light); margin-bottom: 6px; }
+#iiipj-portal .sns-section h2 { font-weight: 300; font-size: 36px; letter-spacing: 6px; text-transform: uppercase; margin-bottom: 28px; }
+#iiipj-portal .sns-grid { justify-content: center; gap: 24px 32px; display: grid; }
+#iiipj-portal .sns-top { grid-template-columns: repeat(4, auto); }
+#iiipj-portal .sns-bottom { grid-template-columns: repeat(3, auto); margin-top: 24px; }
+#iiipj-portal .sns-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; opacity: 1; }
+#iiipj-portal.js-reveal .sns-item { opacity: 0; transform: translateY(10px); }
+#iiipj-portal.js-reveal .sns-item.visible { animation: iiipjCardIn .5s ease forwards; }
+#iiipj-portal .sns-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; transition: background .3s, transform .3s; }
+#iiipj-portal .sns-item:hover .sns-icon { background: var(--fg); transform: scale(1.1); }
+#iiipj-portal .sns-item:hover .sns-icon svg { fill: var(--bg); }
+#iiipj-portal .sns-icon svg { width: 22px; height: 22px; fill: var(--fg); transition: fill .3s; }
+#iiipj-portal .sns-item span { margin-top: 8px; font-family: 'DM Mono', monospace; font-size: 7px; letter-spacing: 1px; text-transform: uppercase; color: var(--light); }
+
+/* Contact */
+#iiipj-portal .contact-section { text-align: center; padding: 80px 24px 60px; }
+#iiipj-portal .contact-inner { max-width: 460px; margin: 0 auto; }
+#iiipj-portal .contact-heading { font-family: 'Noto Serif JP', serif; font-size: 18px; font-weight: 400; letter-spacing: .15em; color: var(--fg); margin: 12px 0 0; }
+#iiipj-portal .contact-email-block { margin-top: 32px; }
+#iiipj-portal .contact-email-link { display: inline-block; font-family: 'DM Mono', monospace; font-size: 14px; letter-spacing: 2px; color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--divider); padding-bottom: 4px; user-select: all; transition: border-color .2s ease, color .2s ease; }
+#iiipj-portal .contact-email-link:hover { border-bottom-color: var(--fg); }
+#iiipj-portal .contact-email-hint { margin: 16px 0 0; font-family: 'Noto Serif JP', serif; font-size: 11px; font-weight: 300; letter-spacing: .06em; line-height: 1.8; color: var(--light); }
+
+/* Footer */
+#iiipj-portal .footer { text-align: center; padding: 50px 24px 40px; max-width: 460px; margin: 0 auto; }
+#iiipj-portal .footer .mono { font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 5px; text-transform: uppercase; color: var(--light); }
+#iiipj-portal .footer .copy { font-family: 'Noto Serif JP', serif; font-weight: 200; font-size: 9px; color: var(--light); margin-top: 8px; }
+
+/* Accessibility */
+#iiipj-portal .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Keyframes */
+@keyframes iiipjFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes iiipjCardIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Responsive: phones (<=480px) */
+@media (max-width: 480px) {
+  #iiipj-portal .section-header { max-width: 460px; margin: 0 auto; padding: 50px 28px 0; }
+  #iiipj-portal .section-header .sec-mono { font-size: 8px; }
+  #iiipj-portal .sec-title { font-size: 22px; }
+  #iiipj-portal .grid { gap: 28px 20px; padding: 32px 16px 0; }
+  #iiipj-portal .sns-section { padding-left: 16px; padding-right: 16px; }
+  #iiipj-portal .sns-section .sec-mono { font-size: 8px; }
+  #iiipj-portal .sns-section h2 { font-size: 18px; }
+  #iiipj-portal .card-info .ttl { font-size: 16px; }
+  #iiipj-portal .card-info .jp { font-size: 11px; }
+  #iiipj-portal .org-section { padding: 32px 16px 0; }
+  #iiipj-portal .org-link-card-tree { display: none; }
+  #iiipj-portal .org-link-card-inner { padding: 24px 20px; }
+  #iiipj-portal .org-link-card-name { font-size: 15px; }
+  #iiipj-portal .org-link-card-desc { font-size: 10.5px; }
+}
+
+/* Responsive: tablet/desktop (>=768px) */
+@media (min-width: 768px) {
+  #iiipj-portal .grid,
+  #iiipj-portal .section-header,
+  #iiipj-portal .sns-section,
+  #iiipj-portal .org-section,
+  #iiipj-portal .footer { max-width: 1000px; }
+  #iiipj-portal .grid { grid-template-columns: repeat(4, 1fr); }
+  #iiipj-portal .org-section { padding: 36px 80px 0; }
+  #iiipj-portal .org-link-card { max-width: 800px; margin: 0 auto; }
+  #iiipj-portal .org-link-card-inner { padding: 48px 56px; }
+  #iiipj-portal .org-link-card-name { font-size: 20px; }
+  #iiipj-portal .org-link-card-desc { font-size: 13px; }
+  #iiipj-portal .mini-top { width: 56px; height: 18px; }
+  #iiipj-portal .mini-stem { height: 10px; }
+  #iiipj-portal .mini-bar { width: 100px; }
+  #iiipj-portal .mini-branches { width: 100px; }
+  #iiipj-portal .mini-branch-stem { height: 8px; }
+  #iiipj-portal .mini-leaf { width: 20px; height: 28px; }
+  #iiipj-portal .org-link-card-arrow { font-size: 24px; margin-left: 32px; }
+  #iiipj-portal .org-link-depts { max-width: 800px; gap: 32px; margin: 32px auto 0; }
+  #iiipj-portal .org-link-dept { font-size: 11.5px; }
+}
+</style>
+</head>
+<body>
+<div id="iiipj-portal">
+  <header class="hero">
+    <h1 class="hero-logo-h1">
+      <a href="https://iii-iii.com/" style="display:block;">
+        <img src="images/logo.png" alt="ï Project｜村主悠真の思想・理論・世界平和プロジェクト" class="hero-logo">
+      </a>
+    </h1>
+    <div class="sub">Z = D + ïD</div>
+    <h2 class="tagline">Yuma Muranushi<span class="sr-only">村主悠真</span></h2>
+    <div class="hline"></div>
+  </header>
+
+  <!-- ===== Common ===== -->
+  <section class="section-header">
+    <div class="sec-mono">Portal</div>
+    <h2 class="sec-title">Common</h2>
+    <div class="hline"></div>
+  </section>
+  <div class="grid">
+    <a class="card" href="https://iii-iii.com/i.media/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/shizaplus.png" alt="視座プラス" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">視座プラス</h3><div class="jp">虚次元メディア</div><span class="tag">i.Media</span></div>
+    </a>
+    <a class="card" href="https://iii-iii.com/i-encyclopedia/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/encyclopedia.png" alt="i.Encyclopedia" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">i.Encyclopedia</h3><div class="jp">村主的用語集</div><span class="tag">Dictionary</span></div>
+    </a>
+    <a class="card" href="https://utage-system.com/p/ahvsB4JoN9vL" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/new-project.png" alt="新プロジェクト説明会" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">新プロジェクト説明会</h3><div class="jp">Project ï Presents</div><span class="tag">New Project</span></div>
+    </a>
+    <a class="card" href="https://yuma-muranushi.jp/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/official.jpg" alt="村主公式サイト" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">村主公式サイト</h3><div class="jp">Yuma Muranushi Official</div><span class="tag">人間をはみだせ</span></div>
+    </a>
+  </div>
+
+  <!-- ===== ï Theory ===== -->
+  <section class="section-header">
+    <div class="sec-mono">Theory</div>
+    <h2 class="sec-title">ï Theory</h2>
+    <div class="hline"></div>
+  </section>
+  <div class="grid">
+    <a class="card" href="https://iii-iii.com/scripta-muranushi/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/scripta.jpg" alt="村主悠真論文集" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">村主悠真論文集</h3><div class="jp">Scripta Muranushi</div><span class="tag">Muranushi Collected Papers</span></div>
+    </a>
+    <a class="card" href="https://iii-iii.com/i-theory/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/itheory.png" alt="ï Theory" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">ï Theory</h3><div class="jp">虚への拡張</div><span class="tag">Theory</span></div>
+    </a>
+    <a class="card" href="#" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/extended-imaginary.png" alt="拡張虚数理論" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">拡張虚数理論</h3><div class="jp">Extended Imaginary Number Theory</div><span class="tag">Extended Imaginary</span></div>
+    </a>
+    <a class="card" href="#" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/shiza-theory.png" alt="視座統一理論" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">視座統一理論</h3><div class="jp">Shiza Theory</div><span class="tag">Perspective Unity</span></div>
+    </a>
+    <a class="card" href="https://iii-iii.com/iarche-sphere/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/rinenkenron.png" alt="理念圏論" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">理念圏論</h3><div class="jp">Ideal Sphere Theory</div><span class="tag">共同体原理</span></div>
+    </a>
+    <a class="card" href="https://iii-iii.com/alfi/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/phase-transition.png" alt="人類相転移計画" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">人類相転移計画</h3><div class="jp">Phase Transition</div><span class="tag">Humanity</span></div>
+    </a>
+    <a class="card" href="https://iii-iii.com/operator/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/operator.jpg" alt="虚次元拡張演算子" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">虚次元拡張演算子</h3><div class="jp">ï Operator</div><span class="tag">Project ï</span></div>
+    </a>
+    <a class="card" href="https://iii-iii.com/projection/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/projection.png" alt="具現化演算子" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">具現化演算子</h3><div class="jp">The Manifestation Operator</div><span class="tag">projection</span></div>
+    </a>
+    <a class="card" href="#" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/meta-peace.jpg" alt="Meta Peace" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">Meta Peace</h3><div class="jp">超越的平和</div><span class="tag">Z = D + ïD</span></div>
+    </a>
+    <a class="card" href="http://iii-iii.com/homodimes" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/homodimes.png" alt="Homodimes" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">Homodimes</h3><div class="jp">多次元新人類</div><span class="tag">New Humanity</span></div>
+    </a>
+  </div>
+
+  <!-- ===== ï.Praxis ===== -->
+  <section class="section-header">
+    <div class="sec-mono">Praxis</div>
+    <h2 class="sec-title">ï.Praxis</h2>
+    <div class="hline"></div>
+  </section>
+  <div class="grid">
+    <a class="card" href="https://iii-iii.com/delta-zyccq/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/zyccq.jpg" alt="思想法人ΔZyccQ" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">思想法人ΔZyccQ</h3><div class="jp">Thought OS</div><span class="tag">Thought OS</span></div>
+    </a>
+    <a class="card" href="https://iii-iii.com/e.capital/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/capital.png" alt="ë.Capital" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">ë.Capital</h3><div class="jp">embodiment</div><span class="tag">具現化せよ</span></div>
+    </a>
+    <a class="card" href="https://iii-iii.com/grid/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/grid.png" alt="地球虚点網構想" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">地球虚点網構想</h3><div class="jp">GLOBAL i.GRID PROJECT</div><span class="tag">GLOBAL</span></div>
+    </a>
+    <a class="card" href="https://iii-iii.com/point/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/point.png" alt="虚点" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">虚点</h3><div class="jp">i.Point</div><span class="tag">Virtual Point</span></div>
+    </a>
+    <a class="card" href="https://iii-iii.com/la-th/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/corridor.jpg" alt="Θ回廊" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">Θ回廊</h3><div class="jp">Θ Corridor</div><span class="tag">Consciousness</span></div>
+    </a>
+    <a class="card" href="https://iii-iii.com/la-th/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/meditation.jpg" alt="Λ瞑想" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">Λ瞑想</h3><div class="jp">Λ Meditation</div><span class="tag">Meditation</span></div>
+    </a>
+    <a class="card" href="https://line.me/R/ti/p/@966vvqds" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/sukai.jpeg" alt="数界" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">数界</h3><div class="jp">Sukai</div><span class="tag">Secret Bar</span></div>
+    </a>
+    <a class="card" href="https://index.yuma-muranushi.jp/p/top" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/index.png" alt="Muranushi INDEX" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">Muranushi INDEX</h3><div class="jp">村主目録</div><span class="tag">Membership</span></div>
+    </a>
+  </div>
+
+  <!-- ===== i.PEACE ===== -->
+  <section class="section-header">
+    <div class="sec-mono">Architecture</div>
+    <h2 class="sec-title">i.PEACE</h2>
+    <div class="sec-sub">Global Peace Architecture</div>
+    <div class="hline"></div>
+  </section>
+  <div class="grid">
+    <a class="card" href="https://iii-iii.com/i.peace/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/ipeace.png" alt="i.PEACE" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">i.PEACE</h3><div class="jp">Global Peace Architecture</div><span class="tag">Peace Design</span></div>
+    </a>
+    <a class="card" href="https://peace-peace-peace.com/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/drop-peace.jpg" alt="Drop Peace! Project" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">Drop Peace! Project</h3><div class="jp">PEACE PEACE PEACE</div><span class="tag">Peace!</span></div>
+    </a>
+    <a class="card" href="https://peace-man.space/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/peace-man.jpg" alt="Peace-Man" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">Peace-Man</h3><div class="jp">虚次元HERO</div><span class="tag">Hero</span></div>
+    </a>
+    <a class="card" href="https://maaaru.org/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/maaaru.jpg" alt="maaaru" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">maaaru</h3><div class="jp">青い空と3億人の白い母校</div><span class="tag">60 Countries</span></div>
+    </a>
+    <a class="card" href="#" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/nodie.png" alt="NØDiE" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">NØDiE</h3><div class="jp">誰も、ひとりにしない。</div><span class="tag">Orphanage</span></div>
+    </a>
+    <a class="card" href="#" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/finli.jpg" alt="FinLi" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">FinLi</h3><div class="jp">無垢の解放戦線</div><span class="tag">Rescue</span></div>
+    </a>
+    <a class="card" href="https://iii-iii.com/aquia/" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/aquia.png" alt="AQUiA" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">AQUiA</h3><div class="jp">水アクセス</div><span class="tag">WHERE LIFE BEGINS</span></div>
+    </a>
+    <a class="card" href="#" target="_blank" rel="noopener">
+      <div class="card-img"><img src="images/unnameis.png" alt="UNNAMEiS" loading="lazy"></div>
+      <div class="card-info"><h3 class="ttl">UNNAMEiS</h3><div class="jp">They are. You see.</div><span class="tag">Art</span></div>
+    </a>
+  </div>
+
+  <!-- ===== Organization ===== -->
+  <section class="section-header">
+    <div class="sec-mono">Organization</div>
+    <h2 class="sec-title">Project ï</h2>
+    <div class="sec-sub">虚次元拡張演算子 — 組織構造</div>
+    <div class="hline"></div>
+  </section>
+  <div class="org-section">
+    <a href="https://iii-iii.com/organization/" class="org-link-card">
+      <div class="org-link-card-inner">
+        <div class="org-link-card-left">
+          <div class="org-link-card-name">組織構造を見る</div>
+          <div class="org-link-card-desc">理論精製から虚次元の具現化まで——5つの部門が機能する</div>
+        </div>
+        <div class="org-link-card-tree">
+          <div class="mini-top"></div>
+          <div class="mini-stem"></div>
+          <div class="mini-bar"></div>
+          <div class="mini-branches">
+            <div class="mini-branch"><div class="mini-branch-stem"></div><div class="mini-leaf"></div></div>
+            <div class="mini-branch"><div class="mini-branch-stem"></div><div class="mini-leaf"></div></div>
+            <div class="mini-branch"><div class="mini-branch-stem"></div><div class="mini-leaf"></div></div>
+            <div class="mini-branch"><div class="mini-branch-stem"></div><div class="mini-leaf"></div></div>
+          </div>
+        </div>
+        <div class="org-link-card-arrow">→</div>
+      </div>
+    </a>
+    <div class="org-link-depts">
+      <div class="org-link-dept">統合本部</div>
+      <div class="org-link-dept">虚典編纂室</div>
+      <div class="org-link-dept">虚点事業部</div>
+      <div class="org-link-dept">財務部</div>
+      <div class="org-link-dept">五次元部</div>
+    </div>
+  </div>
+
+  <!-- ===== Social ===== -->
+  <div class="sns-section">
+    <div class="sec-mono">Connect</div>
+    <h2>Social</h2>
+    <div class="sns-grid sns-top">
+      <a class="sns-item" href="https://www.youtube.com/@PEACE-PEACE-PEACE-PEACE" target="_blank" rel="noopener">
+        <div class="sns-icon"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+        <span>YouTube</span>
+      </a>
+      <a class="sns-item" href="https://www.instagram.com/muranushing" target="_blank" rel="noopener">
+        <div class="sns-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></div>
+        <span>Instagram</span>
+      </a>
+      <a class="sns-item" href="https://muranushi.com/jp/" target="_blank" rel="noopener">
+        <div class="sns-icon"><svg viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4.86 8.86l-3 3.87L9 13.14 6 17h12l-3.86-5.14z"/></svg></div>
+        <span>Journal</span>
+      </a>
+      <a class="sns-item" href="https://muranushi.base.shop/" target="_blank" rel="noopener">
+        <div class="sns-icon"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></div>
+        <span>Shop</span>
+      </a>
+    </div>
+    <div class="sns-grid sns-bottom">
+      <a class="sns-item" href="https://line.me/R/ti/p/@025pgoks" target="_blank" rel="noopener">
+        <div class="sns-icon"><svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></div>
+        <span>LINE</span>
+      </a>
+      <a class="sns-item" href="https://lin.ee/NM0c1xZ" target="_blank" rel="noopener">
+        <div class="sns-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.14 2 11.2c0 2.86 1.47 5.42 3.77 7.09L5 22l3.79-2.08c1.02.28 2.1.44 3.21.44 5.52 0 10-4.14 10-9.2S17.52 2 12 2zm-.02 14.88c-.17 0-.34-.01-.51-.02l-.42-.03-.38.21-1.6.88.22-1.64.1-.72-.56-.44C7.2 13.86 6.12 12.2 6.12 10.34c0-3.26 2.64-5.91 5.88-5.91s5.88 2.65 5.88 5.91-2.64 5.91-5.88 5.91l-.02.63z"/></svg></div>
+        <span>Ω Gate</span>
+      </a>
+      <a class="sns-item" href="https://lin.ee/PJS8mvNW" target="_blank" rel="noopener">
+        <div class="sns-icon"><svg viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></div>
+        <span>虚点LINE</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== Contact ===== -->
+  <section class="contact-section">
+    <div class="contact-inner">
+      <div class="sec-mono">Contact</div>
+      <h2 class="contact-heading">お問い合わせはこちら</h2>
+      <div class="hline"></div>
+      <div class="contact-email-block">
+        <a class="contact-email-link" href="#"></a>
+        <p class="contact-email-hint">アドレスを選択してコピーするか、クリックでメールアプリを開けます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="mono">村主悠真</div>
+    <div class="mono">Yuma Muranushi — 2026</div>
+    <div class="copy">Peace Begins With A Smile</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  function init() {
+    var root = document.getElementById('iiipj-portal');
+    if (!root) return;
+
+    // メールアドレス表示（スクレイピング対策で分割）
+    var links = root.querySelectorAll('.contact-email-block .contact-email-link');
+    for (var i = 0; i < links.length; i++) {
+      var addr = 'iii' + '@' + 'iii-iii.com';
+      links[i].textContent = addr;
+      links[i].href = 'mai' + 'lto:' + addr;
+    }
+
+    // スクロール連動フェードイン（対応ブラウザのみ。非対応なら最初から表示）
+    if ('IntersectionObserver' in window) {
+      root.classList.add('js-reveal');
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      var items = root.querySelectorAll('.card, .sns-item');
+      for (var j = 0; j < items.length; j++) obs.observe(items[j]);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
